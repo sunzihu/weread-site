@@ -15,13 +15,23 @@
 
 ## 界面
 
-| 找书（搜索书城） | 书籍详情 |
+| 总览 | 阅读统计 |
 | --- | --- |
-| ![找书](docs/screenshots/search.png) | ![书籍详情](docs/screenshots/book.png) |
+| ![总览](docs/screenshots/overview.jpg) | ![阅读统计](docs/screenshots/stats.jpg) |
 
-| 设置（可在线改 Key） |
-| --- |
-| ![设置](docs/screenshots/settings.png) |
+| 我的书架 | 笔记划线 |
+| --- | --- |
+| ![我的书架](docs/screenshots/shelf.jpg) | ![笔记划线](docs/screenshots/notes.jpg) |
+
+| 笔记详情（可导出 Markdown） | 书籍详情 |
+| --- | --- |
+| ![笔记详情](docs/screenshots/notes-detail.jpg) | ![书籍详情](docs/screenshots/book.jpg) |
+
+| 找书（搜索书城） | 设置（可在线改 Key） |
+| --- | --- |
+| ![找书](docs/screenshots/search.jpg) | ![设置](docs/screenshots/settings.jpg) |
+
+> 截图取自真实界面，书单与阅读数据为作者本人账号的真实内容；账号昵称、头像、API Key 以及笔记里的个人想法已做脱敏替换。
 
 ## 快速开始
 
