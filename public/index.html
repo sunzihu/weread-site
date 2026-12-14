@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>读书纪 · 微信读书阅读分析</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6fed'/%3E%3Cpath d='M9 9h6a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H9zM23 9h-6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h7z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32">
+            <rect width="32" height="32" rx="9" fill="currentColor" />
+            <path d="M9 9h5.5a3 3 0 0 1 3 3v10.5a2 2 0 0 0-2-1.6H9zM23 9h-5.5a3 3 0 0 0-3 3v10.5a2 2 0 0 1 2-1.6H23z" fill="#fff" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">读书纪</span>
+          <span class="brand-sub">阅读分析</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <a class="nav-item" href="#/overview" data-route="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z" fill="currentColor"/></svg>
+          <span>总览</span>
+        </a>
+        <a class="nav-item" href="#/stats" data-route="stats">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h16v1.5H4zM6 17V10h3v7zm4.5 0V5h3v12zM15 17v-5h3v5z" fill="currentColor"/></svg>
+          <span>阅读统计</span>
+        </a>
+        <a class="nav-item" href="#/shelf" data-route="shelf">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 4h4v16H5zm5 0h4v16h-4zm6.2.6 3.3 15.3-3.9.9L12.2 5.5z" fill="currentColor"/></svg>
+          <span>我的书架</span>
+        </a>
+        <a class="nav-item" href="#/notes" data-route="notes">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 3h11l4 4v14H5zm2 2v14h11V8.2L15.8 5zm2 4h7v1.6H9zm0 4h7v1.6H9zm0 4h5v1.6H9z" fill="currentColor"/></svg>
+          <span>笔记划线</span>
+        </a>
+        <a class="nav-item" href="#/search" data-route="search">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3m0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11" fill="currentColor"/></svg>
+          <span>找书</span>
+        </a>
+        <a class="nav-item" href="#/settings" data-route="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4m-.9-8h1.8l.4 2.3 1.6.7 2-1.2 1.3 1.3-1.2 2 .7 1.6 2.3.4v1.8l-2.3.4-.7 1.6 1.2 2-1.3 1.3-2-1.2-1.6.7-.4 2.3h-1.8l-.4-2.3-1.6-.7-2 1.2-1.3-1.3 1.2-2-.7-1.6-2.3-.4v-1.8l2.3-.4.7-1.6-1.2-2L6.5 4l2 1.2 1.6-.7z" fill="currentColor"/></svg>
+          <span>设置</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-card" id="userCard">
+          <div class="user-avatar skeleton"></div>
+          <div class="user-meta">
+            <div class="user-name skeleton-text">加载中</div>
+            <div class="user-sub">微信读书</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主区 -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">总览</h1>
+          <p id="pageDesc"></p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="themeBtn" title="切换主题">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.5A7 7 0 0 1 13.5 3.12C13 3.04 12.5 3 12 3" fill="currentColor"/></svg>
+          </button>
+          <button class="btn btn-ghost" id="refreshBtn" title="重新拉取数据">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5V2L7.5 6 12 10V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7" fill="currentColor"/></svg>
+            <span>刷新</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="view" id="view">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>正在读取阅读数据…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/echarts.min.js"></script>
+  <script src="/js/util.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/views/overview.js"></script>
+  <script src="/js/views/stats.js"></script>
+  <script src="/js/views/shelf.js"></script>
+  <script src="/js/views/notes.js"></script>
+  <script src="/js/views/book.js"></script>
+  <script src="/js/views/search.js"></script>
+  <script src="/js/views/settings.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

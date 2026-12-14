@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="architecture" name="整体架构">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1280" pageHeight="660" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="数据怎么从浏览器到微信读书？" style="text;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#142F3C;fontStyle=1;fontSize=32;" vertex="1" parent="1">
+          <mxGeometry x="8" y="12" width="1264" height="49" as="geometry"/>
+        </mxCell>
+        <mxCell id="scope" value="API Key 只在本地服务里读取，不会下发浏览器" style="text;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#435F72;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="8" y="62" width="1264" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-browser" value="浏览器前端&#xa;index.html + views" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="255" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-server" value="本地服务 server.js&#xa;127.0.0.1:8787&#xa;静态托管 · API 代理 · 缓存" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="460" y="235" width="300" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-cache" value="磁盘缓存&#xa;data/cache/*.json" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="145" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-gateway" value="微信读书 Agent 网关&#xa;i.weread.qq.com" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="395" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-env" value=".env&#xa;WEREAD_API_KEY" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#F2F5F8;strokeColor=#8095A4;fontColor=#435F72;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="495" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-request" value="GET /api/xxx" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-browser" target="n-server">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-response" value="JSON 数据" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 6;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-server" target="n-browser">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-cache-read" value="查缓存 / 回填" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-server" target="n-cache">
+          <mxGeometry x="0" y="-16" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-cache-hit" value="命中直接返回" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#087B69;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 6;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.48;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-cache" target="n-server">
+          <mxGeometry x="0" y="16" relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-gateway-call" value="未命中：POST + Key" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#CA5A1B;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-server" target="n-gateway">
+          <mxGeometry x="0" y="-16" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gateway-back" value="JSON 数据" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#CA5A1B;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 6;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.88;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-gateway" target="n-server">
+          <mxGeometry x="0" y="16" relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-env-read" value="读取 Key" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#8095A4;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 6;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-env" target="n-server">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="change-key" name="修改 API Key">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="620" pageHeight="1210" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title2" value="在设置页改 Key，会发生什么？" style="text;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#142F3C;fontStyle=1;fontSize=32;" vertex="1" parent="1">
+          <mxGeometry x="8" y="12" width="604" height="49" as="geometry"/>
+        </mxCell>
+        <mxCell id="scope2" value="只接受本机请求，验证通过才落盘" style="text;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#435F72;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="8" y="62" width="604" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-input" value="设置页输入新 Key" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="174" y="120" width="272" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-post" value="POST /api/key" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="174" y="216" width="272" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-local" value="来自本机？" style="rhombus;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#FFFFFF;strokeColor=#142F3C;fontColor=#142F3C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="204" y="312" width="212" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-deny" value="拒绝，返回 403" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="454" y="338" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-format" value="格式为 wrk- 开头？" style="rhombus;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#FFFFFF;strokeColor=#142F3C;fontColor=#142F3C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="190" y="464" width="240" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-badformat" value="返回 400，不落盘" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="454" y="496" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-verify" value="用该 Key 调网关 /user" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="174" y="628" width="272" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-valid" value="验证通过？" style="rhombus;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;fontStyle=1;fillColor=#FFFFFF;strokeColor=#142F3C;fontColor=#142F3C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="204" y="724" width="212" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-invalid" value="返回 400&#xa;.env 保持原值" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="454" y="744" width="150" height="72" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-write" value="写入 .env，更新内存 Key" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="174" y="876" width="272" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-clear" value="清空全部缓存" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="174" y="972" width="272" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n-redraw" value="页面重绘，状态更新" style="rounded=1;arcSize=18;html=0;fontFamily=Microsoft YaHei;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="174" y="1068" width="272" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-step1" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-input" target="n-post">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-step2" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-post" target="n-local">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-local-no" value="否" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#CA5A1B;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-local" target="n-deny">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-local-yes" value="是" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-local" target="n-format">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-format-no" value="否" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#CA5A1B;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-format" target="n-badformat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-format-yes" value="是" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-format" target="n-verify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-step-verify" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-verify" target="n-valid">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-valid-no" value="否" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#CA5A1B;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-valid" target="n-invalid">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-valid-yes" value="是" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-valid" target="n-write">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-step-write" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-write" target="n-clear">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-step-clear" value="" style="edgeStyle=orthogonalEdgeStyle;html=0;fontFamily=Microsoft YaHei;fontSize=19;strokeColor=#435F72;strokeWidth=2.5;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-clear" target="n-redraw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

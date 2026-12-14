@@ -1,0 +1,14 @@
+{
+  "name": "weread-site",
+  "version": "1.0.0",
+  "description": "微信读书个人阅读数据看板：书架、笔记划线、阅读统计一站看全，数据只走本机",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "license": "MIT"
+}
