@@ -14,3 +14,6 @@ Thumbs.db
 .shots/
 .verify-*.js
 .shot-*.js
+
+# WorkBuddy 预览生成的画布元数据
+*.miora
