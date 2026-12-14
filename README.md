@@ -1,5 +1,9 @@
 # 读书纪 · 微信读书阅读分析
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Node](https://img.shields.io/badge/node-%3E%3D14-brightgreen)
+![Dependencies](https://img.shields.io/badge/dependencies-0-success)
+
 把微信读书里的书架、笔记划线、阅读统计搬到本地，做成一个只给自己看的个人阅读看板。
 
 - 数据来自**微信读书官方 Agent 网关**，不需要抓 Cookie
@@ -25,7 +29,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone <你的仓库地址>
+git clone https://github.com/sunzihu/weread-site.git
 cd weread-site
 
 # 2. 启动
